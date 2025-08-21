@@ -5,6 +5,7 @@ import argparse
 from metrics.classification_metrics import create_metric_f1_accuracy, create_metric_mae_rmse
 from metrics.generation_metrics import create_metric_bleu_rouge_meteor
 from data.datasets import get_all_labels, GeneralSeq2SeqDataset, create_preprocessor, convert_to_hf_dataset
+from LaMP.data.lamp3_dataset import LaMP3Dataset
 from prompts.prompts import create_prompt_generator
 import json
 import os
@@ -49,7 +50,7 @@ if __name__ == "__main__":
         compute_metrics = create_metric_f1_accuracy(tokenizer = tokenizer, all_labels = labels)
     elif task == "LaMP-3":
         labels = get_all_labels(task)
-        eval_dataset = GeneralSeq2SeqDataset(opts.validation_data, opts.use_profile, task, prompt_generator)
+        eval_dataset = LaMP3Dataset(opts.validation_data, opts.use_profile, task, prompt_generator)
         compute_metrics = create_metric_mae_rmse(tokenizer = tokenizer, all_labels = labels)
     elif task == "LaMP-4":
         eval_dataset = GeneralSeq2SeqDataset(opts.validation_data, opts.use_profile, task, prompt_generator)
